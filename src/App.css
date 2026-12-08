@@ -1,0 +1,61 @@
+/* THE PROTOCOL — app shell layout.
+ * Dormant register: deep Cipher Green with a low-opacity quadrant watermark. */
+
+.cv-app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 104px; /* clear the fixed DevBar (may wrap to two rows) */
+  /* Night Protocol depth from bottom, over the Cipher Green base */
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(26, 46, 26, 0.55) 0%, transparent 60%),
+    var(--color-cipher-green);
+}
+
+/* ── Top bar ── */
+.cv-topbar {
+  display: flex;
+  align-items: center;
+  padding: var(--space-md) var(--space-lg);
+}
+
+.cv-lockup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  transition: opacity var(--dur-base) ease;
+}
+.cv-lockup.is-dim {
+  opacity: 0.3;
+}
+.cv-lockup img {
+  display: block;
+}
+
+.cv-wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--color-silver-mist);
+  line-height: 1;
+  /* optical alignment with the mark */
+  padding-top: 1px;
+}
+
+/* ── Stage ── */
+.cv-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl) var(--space-lg);
+}
+
+/* Active window: top-aligned, screen owns its own padding. */
+.cv-stage--active {
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0;
+}

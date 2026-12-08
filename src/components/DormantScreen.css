@@ -1,0 +1,55 @@
+/* Dormant state — quiet, dark, precise. CLARVUE is watching, not speaking. */
+
+.dormant {
+  min-height: 60vh;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: var(--space-xxxl) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-md);
+}
+
+.dormant-kicker {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted-on-dark);
+}
+
+.dormant-count {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.dormant-n {
+  font-family: var(--font-mono);
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-on-dark);
+  letter-spacing: -0.02em;
+}
+
+.dormant-unit {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--text-faint-on-dark);
+}
+
+.dormant-line {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text-muted-on-dark);
+  letter-spacing: 0.01em;
+}

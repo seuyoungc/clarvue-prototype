@@ -1,0 +1,88 @@
+/* CLARVUE — THE PROTOCOL · Global styles
+ * Tokens follow design.md (CLARVUE Design System). CSS custom properties
+ * mirror src/tokens.js — keep the two in sync.
+ * Dark Cipher Green is the dormant register; this is the only mode for now. */
+
+:root {
+  /* ── Color ── */
+  --color-cipher-green:  #0A140A;
+  --color-forest-signal: #1A2E1A;
+  --color-signal-green:  #3D7A3D;
+  --color-silver-mist:   #C8D4C0; /* acted marker ONLY */
+  --color-chrome-white:  #E8EDE4;
+  --color-malachite:     #2D5C2D;
+  --color-sage-circuit:  #6B9B6B;
+  --color-mint-chrome:   #B8D4B8;
+  --color-graphite:      #2A2A2A;
+  --color-bg-surface:    #0F1A0F; /* cards — 1st lift */
+  --color-bg-elevated:   #152015; /* nested / secondary — 2nd lift */
+  --color-text-dim:      #3A4A3A; /* timestamps, ghost labels */
+
+  --text-on-dark:       #E8EDE4;
+  --text-muted-on-dark: #6B9B6B;
+  --text-faint-on-dark: rgba(232, 237, 228, 0.42);
+  --hairline-on-dark:   rgba(200, 212, 192, 0.10);
+
+  /* ── Gradients ── */
+  --gradient-signal:  linear-gradient(135deg, #1A2E1A 0%, #3D7A3D 55%, #C8D4C0 100%);
+  --gradient-surface: linear-gradient(90deg, #6B9B6B 0%, #E8EDE4 100%);
+  --gradient-night:   linear-gradient(180deg, #0A140A 0%, #1A2E1A 100%);
+
+  /* ── Type ── */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body:    'Manrope', system-ui, sans-serif;
+  --font-mono:    'Space Mono', 'SFMono-Regular', monospace;
+
+  /* ── Spacing (8px grid) ── */
+  --space-xs:   4px;
+  --space-sm:   8px;
+  --space-md:   16px;
+  --space-lg:   24px;
+  --space-xl:   32px;
+  --space-xxl:  48px;
+  --space-xxxl: 64px;
+
+  /* ── Radius ── */
+  --radius-button: 12px; /* primary CTA */
+  --radius-card:   12px;
+  --radius-inner:  8px;  /* secondary buttons, nested elements */
+  --radius-input:  10px;
+  --radius-chip:   4px;  /* AI intelligence chips — stamped metal tags */
+
+  /* ── Motion ── */
+  --ease:              cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast:          250ms;
+  --dur-base:          300ms;
+  --dur-slow:          350ms;
+  --dur-activation:    600ms;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-cipher-green);
+  color: var(--text-on-dark);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Reduced motion is honored per-component (see ProtocolScreen.css): position
+ * travel is removed and replaced with a gentle opacity cross-fade, rather than
+ * globally zeroing every transition (which would also kill those fades). */
