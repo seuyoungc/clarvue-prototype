@@ -1,0 +1,929 @@
+/* "A Week of CLARVUE" (v2) — styles.
+ * Uses the custom properties in src/index.css. Rules carried from design.md:
+ * No-Line Rule (tonal lift, not strokes) · Space Mono for data only ·
+ * Silver Mist only where CLARVUE acted · sharp ease-out, nothing bounces. */
+
+/* ── Page ─────────────────────────────────────────────────────────────── */
+.wk-page {
+  position: relative;
+  min-height: 100dvh;
+  padding: var(--space-lg);
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(26, 46, 26, 0.55) 0%, transparent 60%),
+    var(--color-cipher-green);
+  color: var(--text-on-dark);
+}
+
+.wk-header {
+  position: absolute;
+  top: var(--space-lg);
+  left: var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.wk-header img {
+  display: block;
+}
+.wk-wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: var(--color-silver-mist);
+  line-height: 1;
+}
+
+.wk-layout {
+  min-height: calc(100dvh - 2 * var(--space-lg));
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: var(--space-xl);
+  row-gap: var(--space-md);
+  align-items: center;
+}
+.wk-caption {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: end;
+  max-width: 240px;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(232, 237, 228, 0.72);
+}
+.wk-caption strong {
+  display: block;
+  margin-bottom: var(--space-xs);
+  color: var(--text-on-dark);
+  font-weight: 600;
+}
+.wk-phone {
+  grid-column: 2;
+  grid-row: 2;
+}
+.wk-controls {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+@media (max-width: 959px) {
+  .wk-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    justify-items: center;
+    padding-top: var(--space-xxl);
+  }
+  .wk-caption,
+  .wk-phone,
+  .wk-controls {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: center;
+  }
+  .wk-caption {
+    max-width: 390px;
+    text-align: center;
+  }
+  .wk-caption strong {
+    display: inline;
+  }
+}
+
+/* ── Phone frame (generic, not a real device) ─────────────────────────── */
+.wk-phone {
+  --phone-h: clamp(560px, calc(100dvh - 190px), 844px);
+  height: var(--phone-h);
+  aspect-ratio: 390 / 844;
+  padding: 10px;
+  border-radius: 44px;
+  background: var(--color-forest-signal);
+  box-shadow: 0 48px 120px rgba(0, 0, 0, 0.95), 0 8px 32px rgba(0, 0, 0, 0.7);
+}
+.wk-screen {
+  position: relative;
+  height: 100%;
+  border-radius: 34px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Mobile: no frame — the lock screen fills the viewport, stepper pinned. */
+@media (max-width: 599px) {
+  .wk-page {
+    height: 100dvh;
+    min-height: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .wk-header {
+    display: none;
+  }
+  .wk-layout {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+  }
+  .wk-caption {
+    padding: 10px var(--space-md);
+    font-size: 12px;
+    max-width: none;
+    text-align: left;
+    justify-self: stretch;
+  }
+  .wk-phone {
+    flex: 1;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .wk-screen {
+    border-radius: 0;
+  }
+  .wk-controls {
+    width: 100%;
+    padding: 10px var(--space-md) calc(10px + env(safe-area-inset-bottom));
+    background: var(--color-cipher-green);
+  }
+}
+
+/* ── Lock screen ──────────────────────────────────────────────────────── */
+.wk-lock {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 64px 12px var(--space-lg);
+  transition: background-color var(--dur-activation) var(--ease),
+    color var(--dur-activation) var(--ease);
+}
+.wk-lock--dormant {
+  background-color: var(--color-cipher-green);
+  color: var(--text-on-dark);
+}
+.wk-lock--window {
+  background-color: var(--surface-active);
+  color: var(--text-on-light);
+}
+/* Window closed: Chrome White fades back to Cipher Green. */
+.wk-lock--closing {
+  background-color: var(--color-cipher-green);
+  color: var(--text-on-dark);
+  animation: wk-close 1400ms var(--ease) both;
+}
+
+.wk-lock-clock {
+  text-align: center;
+  animation: wk-fade var(--dur-fast) var(--ease) both;
+}
+.wk-lock-time {
+  font-family: var(--font-mono);
+  font-size: 64px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.wk-lock-meridiem {
+  margin-left: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+.wk-lock-date {
+  margin-top: var(--space-sm);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.wk-lock-stack {
+  margin-top: var(--space-xl);
+}
+.wk-lock-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  animation: wk-fade var(--dur-fast) var(--ease) both;
+}
+
+/* ── Notification card ────────────────────────────────────────────────── */
+.wk-note {
+  --note-muted: rgba(232, 237, 228, 0.72);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px 14px 16px;
+  border: none;
+  border-radius: var(--radius-card);
+  background: var(--color-forest-signal);
+  color: var(--text-on-dark);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 200ms ease;
+  animation: wk-drop var(--dur-base) var(--ease) both;
+}
+.wk-note:hover {
+  background: #213821;
+}
+.wk-lock--window .wk-note {
+  --note-muted: var(--text-muted-on-light);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--text-on-light);
+}
+.wk-lock--window .wk-note:hover {
+  background: rgba(255, 255, 255, 0.92);
+}
+.wk-note:focus-visible {
+  outline: 2px solid var(--color-sage-circuit);
+  outline-offset: 2px;
+}
+.wk-lock--window .wk-note:focus-visible {
+  outline-color: var(--color-forest-signal);
+}
+
+/* The Silver Signal — CLARVUE acted. */
+.wk-note.is-acted::before,
+.wk-action.is-acted::before,
+.wk-meal.is-acted::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--color-silver-mist);
+}
+
+.wk-note-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+.wk-note-head img {
+  flex: 0 0 auto;
+  display: block;
+}
+.wk-note-label,
+.wk-feature-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wk-note-label {
+  color: var(--note-muted);
+}
+.wk-note-when {
+  margin-left: auto;
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--note-muted);
+}
+.wk-note-title {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.wk-note-body {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--note-muted);
+}
+
+.wk-tag-undone {
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  border-radius: var(--radius-chip);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--color-sage-circuit);
+  background: rgba(107, 155, 107, 0.12);
+}
+/* Sage Circuit fails AA on light surfaces → Malachite there. */
+.wk-lock--window .wk-tag-undone,
+.wk-sheet-layer--light .wk-tag-undone {
+  color: var(--color-malachite);
+  background: rgba(45, 92, 45, 0.1);
+}
+
+/* ── Receipt sheet ────────────────────────────────────────────────────── */
+.wk-sheet-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+.wk-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 20, 10, 0.5);
+  animation: wk-fade var(--dur-fast) var(--ease) both;
+}
+.wk-sheet {
+  --tone: rgba(26, 46, 26, 0.05);
+  --tone-strong: rgba(26, 46, 26, 0.1);
+  --muted: var(--text-muted-on-light);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 88%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px 20px 0 0;
+  background: var(--surface-active);
+  color: var(--text-on-light);
+  animation: wk-rise var(--dur-base) var(--ease) both;
+  transition: transform var(--dur-base) var(--ease);
+}
+.wk-sheet-layer--dark .wk-sheet {
+  --tone: rgba(232, 237, 228, 0.05);
+  --tone-strong: rgba(232, 237, 228, 0.1);
+  --muted: rgba(232, 237, 228, 0.72);
+  background: var(--color-bg-surface);
+  color: var(--text-on-dark);
+}
+
+.wk-sheet-grab {
+  flex: 0 0 auto;
+  padding: var(--space-sm) var(--space-md) 0 var(--space-lg);
+  touch-action: none;
+  cursor: grab;
+}
+.wk-sheet-handle {
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin: 0 auto var(--space-xs);
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.2;
+}
+.wk-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.wk-sheet-head .wk-feature-label {
+  color: var(--color-malachite);
+}
+.wk-sheet-layer--dark .wk-sheet-head .wk-feature-label {
+  color: var(--color-sage-circuit);
+}
+.wk-stamp {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.wk-close {
+  margin-left: auto;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: var(--radius-inner);
+  background: var(--tone);
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+.wk-close:hover {
+  background: var(--tone-strong);
+}
+
+.wk-sheet-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: var(--space-sm) var(--space-lg) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.wk-headline {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Focus rings inside the sheet */
+.wk-sheet button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* ── Agenda (portrait, one row per day) ───────────────────────────────── */
+.wk-agenda {
+  position: relative;
+  flex: 0 0 auto;
+  border-radius: var(--radius-card);
+  background: var(--tone);
+  overflow: hidden;
+}
+.wk-agenda-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+}
+.wk-agenda-row:nth-child(even) {
+  background: var(--tone);
+}
+.wk-agenda-day {
+  padding-left: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.wk-agenda-lane {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 44px;
+  right: 8px;
+}
+
+.wk-block {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  padding: 0 6px 0 9px;
+  border-radius: var(--radius-inner);
+  background: var(--color-forest-signal);
+  color: var(--color-chrome-white);
+  overflow: hidden;
+  transition: transform var(--dur-base) var(--ease),
+    opacity var(--dur-fast) var(--ease), box-shadow var(--dur-base) var(--ease);
+  will-change: transform;
+}
+.wk-block.is-moving {
+  z-index: 2;
+}
+.wk-block.is-fading {
+  opacity: 0;
+}
+.wk-block-title {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wk-block-time {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-mint-chrome);
+}
+.wk-block::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--color-sage-circuit);
+  transition: background-color 200ms ease;
+}
+.wk-block.is-acted::before {
+  background: var(--color-silver-mist);
+}
+.wk-block.is-acted {
+  box-shadow: 0 0 0 1px rgba(200, 212, 192, 0.55), 0 0 14px -2px rgba(200, 212, 192, 0.55);
+}
+.wk-block-marker {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-silver-mist);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+}
+.wk-block.is-acted .wk-block-marker {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Where HIIT used to be — a ghost, not a stroke-heavy box. */
+.wk-agenda-ghost {
+  position: absolute;
+  top: 0;
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed rgba(26, 46, 26, 0.3);
+  border-radius: var(--radius-inner);
+}
+.wk-agenda-ghost-caption {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ── Why ──────────────────────────────────────────────────────────────── */
+.wk-why {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.wk-section-label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+.wk-signals {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.wk-signal {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: var(--radius-inner);
+  background: var(--tone);
+}
+.wk-signal dt {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--muted);
+}
+.wk-signal dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.wk-why-line {
+  margin: var(--space-xs) 0 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.wk-source {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ── Undo — the only action control ───────────────────────────────────── */
+.wk-undo {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: var(--radius-inner);
+  background: var(--tone-strong);
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+.wk-undo:hover {
+  background: rgba(26, 46, 26, 0.16);
+}
+.wk-undone-line {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.45;
+  animation: wk-fade var(--dur-fast) var(--ease) both;
+}
+
+/* ── M1 summary rows / M6 ledger ──────────────────────────────────────── */
+.wk-actions,
+.wk-ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.wk-action {
+  position: relative;
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: var(--tone);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 200ms ease;
+}
+.wk-action:hover {
+  background: var(--tone-strong);
+}
+.wk-action-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.wk-action .wk-feature-label {
+  font-size: 10px;
+  color: var(--muted);
+}
+.wk-action-line {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+}
+.wk-action svg {
+  flex: 0 0 auto;
+  color: var(--muted);
+}
+
+.wk-ledger-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--tone);
+}
+.wk-ledger-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tone-strong);
+}
+.wk-ledger-row.is-acted .wk-ledger-dot {
+  background: var(--color-silver-mist);
+}
+.wk-ledger-status {
+  margin-left: auto;
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+/* ── M3 meal card ─────────────────────────────────────────────────────── */
+.wk-meal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: 14px 16px 14px 18px;
+  border-radius: var(--radius-card);
+  background: var(--tone);
+  overflow: hidden;
+  transition: opacity var(--dur-base) var(--ease);
+}
+.wk-meal.is-undone {
+  opacity: 0.55;
+}
+.wk-meal-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wk-meal-name {
+  flex: 1 1 auto;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+}
+.wk-chip-data {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border-radius: var(--radius-chip);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--color-malachite);
+  background: rgba(61, 122, 61, 0.1);
+}
+.wk-meal-macros {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* ── Day stepper ──────────────────────────────────────────────────────── */
+.wk-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.wk-stepper {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.wk-stepper-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wk-step-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 4px;
+}
+.wk-step-arrow,
+.wk-step-chip {
+  min-width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: var(--radius-inner);
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, opacity 200ms ease;
+}
+.wk-step-arrow {
+  display: grid;
+  place-items: center;
+  background: var(--color-bg-elevated);
+  color: var(--text-on-dark);
+}
+.wk-step-arrow:hover:not(:disabled) {
+  background: #1d2b1d;
+}
+.wk-step-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.wk-step-chip {
+  padding: 0 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+/* before the window: dormant */
+.wk-step-chip--dormant {
+  background: var(--color-bg-elevated);
+  color: var(--color-sage-circuit);
+}
+/* window days: active register */
+.wk-step-chip--window {
+  background: rgba(232, 237, 228, 0.1);
+  color: var(--text-on-dark);
+}
+/* window closing: light fading back to dark */
+.wk-step-chip--closing {
+  background: linear-gradient(135deg, rgba(232, 237, 228, 0.12), var(--color-bg-elevated));
+  color: var(--text-on-dark);
+}
+.wk-step-chip:hover {
+  background-color: rgba(232, 237, 228, 0.16);
+}
+.wk-step-chip.is-current {
+  background: var(--color-malachite);
+  color: var(--color-chrome-white);
+}
+.wk-step-arrow:focus-visible,
+.wk-step-chip:focus-visible,
+.wk-restart:focus-visible {
+  outline: 2px solid var(--color-sage-circuit);
+  outline-offset: 2px;
+}
+
+.wk-step-track {
+  height: 2px;
+  margin: 0 50px;
+  border-radius: 1px;
+  background: rgba(232, 237, 228, 0.1);
+  overflow: hidden;
+}
+.wk-step-fill {
+  display: block;
+  height: 100%;
+  background: var(--color-sage-circuit);
+  transition: width var(--dur-base) var(--ease);
+}
+
+.wk-restart-slot {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.wk-restart {
+  min-height: 44px;
+  padding: 0 12px;
+  border: none;
+  background: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: rgba(232, 237, 228, 0.72);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+.wk-restart:hover {
+  color: var(--text-on-dark);
+}
+
+@media (max-width: 380px) {
+  .wk-step-arrow,
+  .wk-step-chip {
+    min-width: 44px;
+  }
+  .wk-stepper-row {
+    gap: 3px;
+  }
+  .wk-step-chips {
+    gap: 2px;
+  }
+  .wk-step-chip {
+    padding: 0 4px;
+  }
+}
+
+/* ── Motion ───────────────────────────────────────────────────────────── */
+@keyframes wk-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes wk-drop {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes wk-rise {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes wk-close {
+  0%, 25% { background-color: var(--surface-active); color: var(--text-on-light); }
+  100% { background-color: var(--color-cipher-green); color: var(--text-on-dark); }
+}
+
+/* Reduced motion: no travel, opacity cross-fades only. */
+@media (prefers-reduced-motion: reduce) {
+  .wk-note {
+    animation-name: wk-fade;
+  }
+  .wk-sheet {
+    animation-name: wk-fade;
+  }
+  .wk-block {
+    transition: opacity var(--dur-fast) var(--ease);
+  }
+  .wk-block-marker {
+    transform: none;
+  }
+  .wk-step-fill {
+    transition: none;
+  }
+}

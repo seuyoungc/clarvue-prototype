@@ -1,0 +1,503 @@
+/* Inside the app — Activity / Week / Permissions.
+ * Same rules as v2: window = Chrome White, dormant = Cipher Green (R6);
+ * silver only on what CLARVUE did; tonal lift instead of lines. */
+
+.ap-app {
+  --tone: rgba(26, 46, 26, 0.05);
+  --tone-strong: rgba(26, 46, 26, 0.1);
+  --muted: var(--text-muted-on-light);
+  --ink: var(--text-on-light);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-active);
+  color: var(--ink);
+  transition: background-color var(--dur-activation) var(--ease),
+    color var(--dur-activation) var(--ease);
+}
+.ap-app--dark {
+  --tone: rgba(232, 237, 228, 0.05);
+  --tone-strong: rgba(232, 237, 228, 0.1);
+  --muted: rgba(232, 237, 228, 0.72);
+  --ink: var(--text-on-dark);
+  background: var(--color-cipher-green);
+}
+
+.ap-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 48px 16px var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  animation: wk-fade var(--dur-fast) var(--ease) both;
+}
+
+.ap-mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.ap-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.ap-status {
+  margin: -8px 0 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--muted);
+}
+.ap-status .ap-mono {
+  color: var(--ink);
+  font-size: 13px;
+}
+.ap-section {
+  margin: var(--space-sm) 0 0;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+.ap-foot,
+.ap-note,
+.ap-empty {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.ap-empty {
+  font-size: 14px;
+  padding: var(--space-md);
+  border-radius: var(--radius-card);
+  background: var(--tone);
+}
+
+/* ── Activity ── */
+.ap-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.ap-item {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px 14px 16px;
+  border: none;
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.7);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 200ms ease;
+}
+.ap-app--dark .ap-item {
+  background: var(--color-bg-surface);
+}
+.ap-item:hover {
+  background: rgba(255, 255, 255, 0.95);
+}
+.ap-app--dark .ap-item:hover {
+  background: var(--color-bg-elevated);
+}
+.ap-item.is-acted::before,
+.ap-event.is-acted::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--color-silver-mist);
+}
+.ap-item-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.ap-item-meta .wk-feature-label {
+  font-size: 10px;
+  color: var(--muted);
+}
+.ap-stamp {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+.ap-item-meta .wk-tag-undone {
+  margin-left: auto;
+}
+.ap-app--light .wk-tag-undone {
+  color: var(--color-malachite);
+  background: rgba(45, 92, 45, 0.1);
+}
+.ap-item-title {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+}
+.ap-item-detail {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ── Week ── */
+.ap-week {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ap-day {
+  padding: 10px 12px;
+  border-radius: var(--radius-card);
+  background: var(--tone);
+}
+.ap-day.is-today {
+  background: rgba(255, 255, 255, 0.75);
+}
+.ap-day.is-past {
+  opacity: 0.6;
+}
+.ap-day-head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.ap-day-name,
+.ap-day-date {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.ap-day-date {
+  font-weight: 400;
+  color: var(--muted);
+}
+.ap-today {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--color-malachite);
+}
+.ap-day-empty {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--muted);
+}
+.ap-events {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ap-event {
+  position: relative;
+  width: 100%;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 6px 12px;
+  border: none;
+  border-radius: var(--radius-inner);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow: hidden;
+}
+button.ap-event {
+  min-height: 44px;
+  background: var(--color-forest-signal);
+  color: var(--color-chrome-white);
+  cursor: pointer;
+  transition: opacity 200ms ease;
+}
+button.ap-event:hover {
+  opacity: 0.9;
+}
+.ap-event.is-ghost {
+  border: 1.5px dashed rgba(26, 46, 26, 0.3);
+  color: var(--muted);
+}
+.ap-event-time {
+  flex: 0 0 44px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.ap-event-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ap-event-title {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ap-event.is-ghost .ap-event-title {
+  font-weight: 500;
+  text-decoration: line-through;
+}
+.ap-event-caption {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-mint-chrome);
+}
+.ap-event.is-ghost .ap-event-caption {
+  color: var(--muted);
+}
+.ap-event-dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-silver-mist);
+}
+
+/* ── Permissions ── */
+.ap-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.ap-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+.ap-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 52px;
+  padding: 6px 8px 6px 14px;
+  background: var(--tone);
+}
+.ap-row-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ap-row-label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+}
+.ap-row-sub {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--muted);
+}
+.ap-row-sub.ap-mono {
+  font-family: var(--font-mono);
+}
+
+/* Switch — squared, not a pill (design.md: no rounded-full). */
+.ap-switch {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+.ap-switch:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+.ap-switch-track {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--tone-strong);
+  transition: background-color 200ms ease;
+}
+.ap-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--color-chrome-white);
+  box-shadow: 0 0 0 1px rgba(26, 46, 26, 0.12);
+  transition: transform 200ms var(--ease);
+}
+.ap-switch.is-on .ap-switch-track {
+  background: var(--color-signal-green);
+}
+.ap-switch.is-on .ap-switch-knob {
+  transform: translateX(18px);
+}
+
+/* Move / Never */
+.ap-choice {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-inner);
+  background: var(--tone-strong);
+}
+.ap-choice-btn {
+  min-width: 56px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.ap-choice-btn.is-on {
+  background: var(--color-forest-signal);
+  color: var(--color-chrome-white);
+}
+.ap-app--dark .ap-choice-btn.is-on {
+  background: var(--color-malachite);
+}
+
+.ap-counter {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.ap-counter-btn {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: var(--radius-inner);
+  background: var(--tone-strong);
+  color: inherit;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  cursor: pointer;
+}
+.ap-counter-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.ap-counter-value {
+  min-width: 20px;
+  text-align: center;
+  font-size: 15px;
+}
+
+/* ── Tab bar ── */
+.ap-tabbar {
+  flex: 0 0 auto;
+  display: flex;
+  padding: 6px 8px 14px;
+  background: var(--tone);
+}
+.ap-tab {
+  flex: 1 1 0;
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: none;
+  border-radius: var(--radius-inner);
+  background: none;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 200ms ease, background-color 200ms ease;
+}
+.ap-tab:hover {
+  background: var(--tone);
+}
+.ap-tab.is-current {
+  color: var(--ink);
+}
+
+/* Focus rings */
+.ap-app button:focus-visible,
+.ap-mode-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* ── Preview controls (outside the phone) ── */
+.ap-mode {
+  display: flex;
+  gap: 4px;
+  padding: 2px;
+  border-radius: var(--radius-inner);
+  background: var(--color-bg-elevated);
+}
+.ap-mode-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: rgba(232, 237, 228, 0.72);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.ap-mode-btn.is-on {
+  background: var(--color-malachite);
+  color: var(--color-chrome-white);
+}
+
+.wk-restart-slot {
+  gap: var(--space-md);
+}
+a.wk-restart {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-switch-knob {
+    transition: none;
+  }
+}

@@ -1,7 +1,7 @@
 /* CLARVUE — THE PROTOCOL · Global styles
  * Tokens follow design.md (CLARVUE Design System). CSS custom properties
  * mirror src/tokens.js — keep the two in sync.
- * Dark Cipher Green is the dormant register; this is the only mode for now. */
+ * Dark Cipher Green = dormant / before the window; Chrome White = active window. */
 
 :root {
   /* ── Color ── */
@@ -22,6 +22,13 @@
   --text-muted-on-dark: #6B9B6B;
   --text-faint-on-dark: rgba(232, 237, 228, 0.42);
   --hairline-on-dark:   rgba(200, 212, 192, 0.10);
+
+  /* Light (active window) surfaces — v2. Dormant = dark, window = light. */
+  --surface-active:      #E8EDE4;
+  --text-on-light:       #1A2E1A;
+  /* Spec asked for Malachite at 70%; raised to 85% to clear AA 4.5:1 on Chrome White. */
+  --text-muted-on-light: rgba(45, 92, 45, 0.85);
+  --hairline-on-light:   rgba(26, 46, 26, 0.10);
 
   /* ── Gradients ── */
   --gradient-signal:  linear-gradient(135deg, #1A2E1A 0%, #3D7A3D 55%, #C8D4C0 100%);
